@@ -1,0 +1,38 @@
+<div class="chatbot-container" [class.open]="isOpen">
+  <div class="chatbot-toggle" (click)="toggleChat()">
+    <i class="fas" [ngClass]="isOpen ? 'fa-times' : 'fa-comments'"></i>
+    <span *ngIf="!isOpen">Weather Assistant</span>
+  </div>
+
+  <div class="chatbot-window" *ngIf="isOpen">
+    <div class="chatbot-header">
+      <h3>Weather Assistant</h3>
+      <div class="chatbot-actions">
+        <button class="clear-btn" (click)="clearChat()" title="Clear chat">
+          <i class="fas fa-trash"></i>
+        </button>
+      </div>
+    </div>
+
+    <div class="chatbot-messages" #chatContainer>
+      <div *ngFor="let message of messages$ | async" class="message" [ngClass]="{'user-message': message.sender === 'user', 'bot-message': message.sender === 'bot'}">
+        <div class="message-content" [class.loading]="message.isLoading">
+          <span *ngIf="message.isLoading" class="typing-indicator">
+            <span class="dot"></span>
+            <span class="dot"></span>
+            <span class="dot"></span>
+          </span>
+          <span *ngIf="!message.isLoading">{{ message.text }}</span>
+          <div class="message-time">{{ getFormattedTime(message.timestamp) }}</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="chatbot-input">
+      <input type="text" [formControl]="inputControl" placeholder="Type your message..." (keypress)="handleKeypress($event)" />
+      <button [disabled]="!inputControl.valid" (click)="sendMessage()">
+        <i class="fas fa-paper-plane"></i>
+      </button>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,27 @@
+@import '@angular/material/theming';
+
+@include mat-core();
+
+$weather-primary: mat-palette($mat-blue, 600);
+$weather-accent: mat-palette($mat-orange, 500);
+$weather-warn: mat-palette($mat-red);
+
+$weather-theme: mat-light-theme((
+  color: (
+    primary: $weather-primary,
+    accent: $weather-accent,
+    warn: $weather-warn,
+  )
+));
+
+@include angular-material-theme($weather-theme);
+
+.weather-primary-bg {
+  background-color: mat-color($weather-primary);
+  color: white;
+}
+
+.weather-accent-bg {
+  background-color: mat-color($weather-accent);
+  color: white;
+}

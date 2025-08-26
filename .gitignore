@@ -1,0 +1,44 @@
+```
+# dependencies
+/node_modules
+/npm-debug.log*
+/yarn-debug.log*
+/yarn-error.log*
+
+# build artifacts
+/dist
+/build
+/out
+/tmp
+/coverage
+
+# angular specific
+/.angular/cache
+/.angular/browserslist
+
+# local environment variables and files with secrets
+# It is a best practice to keep a generic version of these files in the repo,
+# and ignore the local files that contain your secrets.
+.env
+.env.*.local
+.env.local
+/src/environments/environment.ts
+/src/environments/environment.prod.ts
+
+# IDE and OS-specific files
+.idea/
+.vscode/
+.vscode-test/
+.vscode/extensions.json
+.vscode/settings.json
+.vscode/tasks.json
+.DS_Store
+Thumbs.db
+*.log
+
+# Git specific
+# files that might get added by accident
+# (from your screenshot)
+**/*.pack
+**/*.old
+```

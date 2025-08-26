@@ -1,0 +1,110 @@
+@use '@angular/material' as mat;
+
+// Include the common styles for Angular Material
+@include mat.core();
+
+// Define primary, accent and warn palettes (Material 2 theme)
+$weather-primary: mat.m2-define-palette(mat.$m2-blue-palette, 600);
+$weather-accent: mat.m2-define-palette(mat.$m2-amber-palette, A200, A100, A400);
+$weather-warn: mat.m2-define-palette(mat.$m2-red-palette);
+
+// Create the theme object
+$weather-theme: mat.m2-define-light-theme((
+  color: (
+    primary: $weather-primary,
+    accent: $weather-accent,
+    warn: $weather-warn,
+  )
+));
+
+// Include theme styles for core and each component used
+@include mat.all-component-themes($weather-theme);
+
+/* Global styles */
+
+html, body {
+  height: 100%;
+  margin: 0;
+  font-family: 'Roboto', 'Helvetica Neue', Arial, sans-serif;
+  background: linear-gradient(135deg, #e0eafc 0%, #cfdef3 100%);
+  color: #222;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+mat-card, .mat-card {
+  border-radius: 18px;
+  box-shadow: 0 4px 24px rgba(80, 120, 200, 0.10);
+  background: rgba(255,255,255,0.97);
+  margin-bottom: 24px;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-weight: 600;
+  color: #2a3a5e;
+  margin-top: 0;
+}
+
+a {
+  color: #1976d2;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+a:hover {
+  color: #0d47a1;
+}
+
+/* Custom scrollbar for modern look */
+::-webkit-scrollbar {
+  width: 8px;
+  background: #e3eafc;
+}
+::-webkit-scrollbar-thumb {
+  background: #b3c6e6;
+  border-radius: 8px;
+}
+
+/* Responsive layout for mobile */
+@media (max-width: 900px) {
+  mat-card, .mat-card {
+    margin-bottom: 16px;
+    border-radius: 12px;
+  }
+  .dashboard-content {
+    padding: 8px !important;
+  }
+}
+
+@media (max-width: 600px) {
+  html, body {
+    font-size: 15px;
+  }
+  mat-card, .mat-card {
+    margin-bottom: 10px;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(80, 120, 200, 0.10);
+  }
+  .dashboard-content {
+    padding: 2px !important;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* Leaflet map fixes */
+.leaflet-container {
+  font: inherit;
+  background: #ddd;
+}
+.leaflet-container .leaflet-control-zoom a {
+  text-decoration: none;
+}

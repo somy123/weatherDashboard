@@ -1,0 +1,57 @@
+<form [formGroup]="searchForm" (ngSubmit)="onSubmit()" class="search-form">
+  <div class="search-row">
+    <mat-form-field appearance="outline" class="city-field">
+      <mat-label>Enter city name</mat-label>
+      <input 
+        matInput 
+        formControlName="city"
+        placeholder="e.g., Paris, London, New York"
+        [matAutocomplete]="auto">
+      <mat-icon matSuffix>search</mat-icon>
+      
+      <mat-autocomplete #auto="matAutocomplete" [displayWith]="displayFn">
+        @for (city of filteredCities$ | async; track city.name) {
+          <mat-option 
+            [value]="city" 
+            (onSelectionChange)="onCitySelect(city)">
+            <div class="city-option">
+              <span class="city-name">{{ city.name }}</span>
+              <span class="city-country">{{ city.country }}</span>
+              @if (city.state) {
+                <span class="city-state">, {{ city.state }}</span>
+              }
+            </div>
+          </mat-option>
+        }
+      </mat-autocomplete>
+      
+      @if (searchForm.get('city')?.hasError('required') && searchForm.get('city')?.touched) {
+        <mat-error>City name is required</mat-error>
+      }
+      @if (searchForm.get('city')?.hasError('minlength') && searchForm.get('city')?.touched) {
+        <mat-error>Please enter at least 2 characters</mat-error>
+      }
+    </mat-form-field>
+
+    <div class="unit-toggle">
+      <mat-slide-toggle 
+        [checked]="isCelsius()"
+        (change)="onUnitToggle()"
+        color="primary">
+        <span class="toggle-label">
+          {{ isCelsius() ? '°C' : '°F' }}
+        </span>
+      </mat-slide-toggle>
+    </div>
+
+    <button 
+      mat-raised-button 
+      color="primary" 
+      type="submit"
+      [disabled]="searchForm.invalid"
+      class="search-button">
+      <mat-icon>search</mat-icon>
+      Search
+    </button>
+  </div>
+</form>
